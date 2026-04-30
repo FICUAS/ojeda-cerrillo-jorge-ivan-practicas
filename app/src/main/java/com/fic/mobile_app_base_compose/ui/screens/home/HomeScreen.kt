@@ -11,6 +11,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
 import com.fic.mobile_app_base_compose.R
 import com.fic.mobile_app_base_compose.ui.theme.MobileappbasecomposeTheme
 
@@ -63,6 +64,20 @@ fun HomeScreen() {
                 dimensionResource(id = R.dimen.spacing_large)
             )
         )
+        InfoField(
+            label = "Correo",
+            value = "JorgeIvan@gmail.com"
+        )
+
+        InfoField(
+            label = "Telefono",
+            value = "6676272508"
+        )
+
+        InfoField(
+            label = "Ubicacion",
+            value = "Culiacan"
+        )
 
         Button(
             onClick = { },
@@ -72,6 +87,25 @@ fun HomeScreen() {
                 text = stringResource(id = R.string.home_button)
             )
         }
+    }
+}
+
+@Composable
+fun InfoField(label: String, value: String) {
+    Column(
+        modifier = Modifier.padding(vertical = 4.dp)
+    ) {
+
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+        )
+
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium
+        )
     }
 }
 
